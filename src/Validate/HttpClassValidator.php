@@ -212,7 +212,7 @@ final class HttpClassValidator
                     throw new MissingConstraintException($propertyKey);
                 }
             } elseif (is_subclass_of($propertyType, BackedEnum::class)) {
-                if ($propertyValue !== null) {
+                if ($propertyValue !== null && !$isDefaultValue) {
                     $original = $propertyValue;
 
                     try {

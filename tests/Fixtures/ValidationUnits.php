@@ -67,6 +67,13 @@ final readonly class NullableInput implements HttpRequestModelInterface
 
 }
 
+final readonly class EnumDefaultInput implements HttpRequestModelInterface
+{
+
+    public function __construct(#[Property(optional: true)] public UnitState $state = UnitState::Inactive) {}
+
+}
+
 final readonly class OptionalWithoutDefaultInput implements HttpRequestModelInterface
 {
 

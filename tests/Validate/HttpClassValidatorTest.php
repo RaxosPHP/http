@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 use Raxos\Http\Validate\Error\{UnvalidatableException, ValidationNotOkException};
 use Raxos\Http\Validate\HttpClassValidator;
-use RaxosTests\Http\{NullableInput, OptionalWithoutDefaultInput, ScalarInput, UnitInput, UnitState};
+use RaxosTests\Http\{EnumDefaultInput, NullableInput,OptionalWithoutDefaultInput, ScalarInput, UnitInput, UnitState};
 
 covers(HttpClassValidator::class);
 
@@ -44,6 +44,16 @@ it('treats null and whitespace as missing and preserves optional nullable values
     $validator = new HttpClassValidator(OptionalWithoutDefaultInput::class);
     $validator->validate([]);
     expect(fn() => $validator->get())->toThrow(ValidationNotOkException::class);
+});
+
+it('uses the enum default of an omitted optional field and still reads a provided value', function (): void {
+    $validator = new HttpClassValidator(EnumDefaultInput::class);
+    $validator->validate([]);
+    expect($validator->get()->state)->toBe(UnitState::Inactive);
+    $validator->validate(['state' => '  ']);
+    expect($validator->get()->state)->toBe(UnitState::Inactive);
+    $validator->validate(['state' => 'active']);
+    expect($validator->get()->state)->toBe(UnitState::Active);
 });
 
 it('rejects classes outside the request input contract', function (): void {

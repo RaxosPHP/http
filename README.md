@@ -8,7 +8,7 @@
 
 Incoming requests, outgoing responses, HTTP clients, validation and file streaming.
 
-[Documentation](https://raxos.dev/http/) | [Packagist](https://packagist.org/packages/raxos/http) | [Raxos](https://github.com/basmilius/raxos)
+[Documentation](https://raxos.dev/http/) | [Packagist](https://packagist.org/packages/raxos/http) | [Raxos](https://github.com/RaxosPHP/workspace)
 
 - Typed request maps, headers, methods, status codes and uploaded files.
 - JSON, HTML, redirects, files and empty response types.
@@ -55,13 +55,13 @@ Use `HttpRequest::createFromGlobals()` at an HTTP entry point. Invalid or scalar
 Run this library's Pest suite from the Raxos workspace:
 
 ```sh
-git clone --recurse-submodules https://github.com/basmilius/raxos.git
+git clone --recurse-submodules https://github.com/RaxosPHP/workspace.git
 cd raxos
 composer install
 vendor/bin/pest --testsuite=http
 ```
 
-See [Testing Raxos](https://github.com/basmilius/raxos/blob/main/TESTING.md) for PHP extensions, integration services and coverage commands. The library's [Tests workflow](.github/workflows/tests.yml) also runs in GitHub Actions.
+See [Testing Raxos](https://github.com/RaxosPHP/workspace/blob/main/TESTING.md) for PHP extensions, integration services and coverage commands. The library's [Tests workflow](.github/workflows/tests.yml) also runs in GitHub Actions.
 
 ## License
 
